@@ -238,7 +238,7 @@ internal sealed partial class Forge {
  }
  internal Forge(int id,D values,Dictionary<string,D> fields,bool quality,bool preview){
   group=id;d=values;catalog=fields;fine=quality&&!preview;quick=preview;
-  switch(id){
+  if(!FieldDetail(id))switch(id){
    case 1:Base();break;case 2:Columns();break;case 3:Brackets();break;case 4:Lintels();break;
    case 5:Seating();break;case 7:Tiles();break;case 8:Rafters();break;case 9:Hips();break;
    case 10:Finial();break;case 11:Bells();break;case 12:Ceiling();break;case 13:Railings();break;

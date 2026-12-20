@@ -17,7 +17,7 @@ internal sealed partial class PavilionMesh {
     case 3:on=id==3||wide&&(id==2||id==4);break;
     case 4:on=id==7&&cover==0||id==8&&cover!=2||id==9||id==10;break;
     case 5:on=openRoof?id==8||id==9:centreOnly?id==15:id==12||id==15;break;
-    case 6:on=id==2||id==4;break;
+    case 6:on=id==2||id==4||id==3&&wide;break;
     case 7:on=id==10;break;
    }
    l.parent.SetActive(on&&l.visible);
@@ -62,7 +62,7 @@ public sealed partial class GardenDesk {
   finding=true;crafting=tour=look=pen=hideUI=turn=false;
   popup=editKey="";interrupted=true;wire=false;veil=0;ShowStage();
   cam.GetComponent<FinishPass>().wire=false;
-  photosOpen=fieldGuide!=null;
+  photosOpen=fieldGuide!=null;showReference=true;
   LoadVolume(n);
  }
  void LoadVolume(int n){
@@ -91,7 +91,7 @@ public sealed partial class GardenDesk {
  }
  void RefreshBook(){
   // Only the temporary copy contains the demonstration flags. Neither is a design socket.
-  var inspect=(photosOpen?design:trial).Snapshot();inspect["solo"]=false;
+  var inspect=(photosOpen?RecordDesign:trial).Snapshot();inspect["solo"]=false;
   if(!photosOpen&&volume==3&&!fullView&&!bookWide){inspect["_studyBracket"]=true;inspect["_separate"]=offsetLayers;}
   try{
    model.UpdateModel(inspect,index,resources.Map("materials"),fine,true,false);
@@ -155,7 +155,7 @@ public sealed partial class GardenDesk {
   if(destination==3)destination=wasWorkshop?1:returnPage==0?0:3;
   DismissList();finding=movePage=turnWipe=false;cam.GetComponent<FinishPass>().wire=false;
   cam.GetComponent<FinishPass>().proof=Vector4.zero;
-  ReleasePrint();photosOpen=photoWide=false;
+  ReleasePrint();photosOpen=photoWide=false;reference=null;
   model.Place(true);trial=null;
   if(destination==0){DeskHome();return;}
   page=Stop.Desk;crafting=false;roomAt=skyAt=drawer=0;

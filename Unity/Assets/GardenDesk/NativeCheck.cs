@@ -83,7 +83,7 @@ public sealed partial class GardenDesk {
   OpenBook(5);CloseBook(3);Assert(page==Stop.Ceiling&&spin==28&&tilt==6&&skyAt==1,"walking viewpoint");
   DeskHome();string before=Archive();int prior=past.Count;
   OpenBook(0);
-  Assert(finding&&model.Showing&&photosOpen,"open photos first");
+  Assert(finding&&model.Showing&&photosOpen&&showReference,"open reference photos first");
   var photos=new HashSet<string>();int locations=0;
   for(int n=0;n<8;n++){
    LoadVolume(n);Assert(!bookFailed&&Views.Count>=2&&RecordCaption()!="","photo chapter "+n);
@@ -98,13 +98,22 @@ public sealed partial class GardenDesk {
    }
    Assert(hit>0,"camera missed "+n);
    Debug.Log("FIELD_VIEW "+n+" picked="+hit+" caption="+RecordCaption());
-   bookYaw+=15;float keepAngle=bookYaw;
+   string draft=D.Json(trial);
+   var captures=new HashSet<string>();
    for(int i=0;i<Views.Count;i++){
     BrowsePrint(i);photos.Add(loadedPhoto);locations++;
     Assert(photograph&&photograph.width==960&&photograph.height>300,"jpeg "+loadedPhoto);
     Assert(PhotoInfo.S("page").StartsWith("https://commons.wikimedia.org/wiki/File:")&&PhotoInfo.S("licenseUrl").StartsWith("https://creativecommons.org/licenses/by-sa/")&&PhotoInfo.S("author").Length>0,"credit");
     Assert(((string)book.Map("sources").List(FieldView.S("source"))[1]).StartsWith("https://"),"history");
-    Assert(bookYaw==keepAngle&&photoScale>=1,"preserve view");
+    Assert(showReference&&!bookFailed&&!missingDetail&&photoScale>=1&&RecordCaption()==Sample.S("name"),"reference "+n+"."+i);
+    Assert(captures.Add(D.Json(reference))&&bookYaw==Sample.F("yaw")&&bookZoom==Sample.F("zoom"),"per-photo settings");
+    Assert(model.IsDrawn(n==0?2:recordGroups[n]),"photo detail "+n+"."+i);
+    if(n==5)Assert(reference.I("style")==new[]{9,9,8,12}[i],"ceiling match");
+    if(n==5&&i==2)Assert(reference.I("rings")==7&&reference.F("twist")==18,"spiral match");
+    if(n==4&&i==2)Assert(!model.Has(10)&&!model.Has(15),"open well");
+    if(n==6)Assert(model.IsDrawn(3),"linked lintel");
+    if(n==7)Assert(model.Part(10).size.y>1,"crown");
+    Assert(RecordDesign!=design&&D.Json(trial)==draft,"reference isolated");
     foreach(L extra in (L)fieldGuide.List("more")[n]){
      Assert(((string)book.Map("sources").List((string)extra[1])[1]).StartsWith("https://"),"external reading");
     }
@@ -114,11 +123,16 @@ public sealed partial class GardenDesk {
     photoWide=true;ReframePrint(true);yield return null;
     photoWide=false;ReframePrint(false);
    }
+   CompareReference(false);
+   bookYaw+=15;float keepAngle=bookYaw;
+   BrowsePrint(0);Assert(bookYaw==keepAngle&&RecordDesign==design&&!bookFailed,"preserve own view");
    Assert(Archive()==before&&prior==past.Count,"inspection changed design");
    photoWhole=true;BookMask();ResetRecord();BookCamera();
    Assert(model.IsDrawn(1)&&model.IsDrawn(2)&&model.IsDrawn(7),"photo full");
+   CompareReference(true);Assert(RecordDesign!=design&&!bookFailed,"back to reference");
   }
   Assert(photos.Count==fieldGuide.Map("photos").Count&&!Adopt(false),"every photograph");
+  CompareReference(false);
   var saved=design;design=design.Snapshot();design["bracket"]=design["tip"]=design["ceiling"]=false;
   foreach(int n in new[]{3,7}){
    LoadVolume(n);Assert(missingDetail&&photoWhole&&model.IsDrawn(1)&&!model.IsDrawn(recordGroups[n]),"no substitute "+n);

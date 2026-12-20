@@ -120,7 +120,15 @@ internal sealed partial class Forge {
     V c=basePt+X*face*(.05f+F("p447"))+Y*F("p448")+Z*((i+.5f-n*.5f)*a);
     float t=Rad(F("p449"));V u=(Z*Cos(t)+Y*Sin(t))*a*.5f,v=(Y*Cos(t)-Z*Sin(t))*b*.5f;
     float r=F("paintLine")*.5f*F("p391");
-    if(type==0||type==2)for(int j=-1;j<=1;j++)Ring(411,c+u*.57f*j,u*(type==0?.25f:.12f),v*.86f,r*1.5f,4);
+    if(B("_band")){
+     var edge=new[]{c-u*.47f,c-u*.37f+v*.84f,c+u*.37f+v*.84f,c+u*.47f,c+u*.37f-v*.84f,c-u*.37f-v*.84f};
+     Tube(411,edge,r,6,true);
+     for(int j=-1;j<=1;j+=2){
+      for(int k=0;k<3;k++)Ring(411,c+u*(.53f+k*.106f)*j,u*.073f,v*.85f,r,4);
+      Ring(411,c+u*.887f*j,u*.096f,v*.8f,r,20);
+     }
+     Flower(411,c,u*(-face*.32f),v*.65f,.08f,8);
+    }else if(type==0||type==2)for(int j=-1;j<=1;j++)Ring(411,c+u*.57f*j,u*(type==0?.25f:.12f),v*.86f,r*1.5f,4);
     if(type==3||type==4){
      Block(410,c-X*face*.012f,X*.014f,v,u);
      for(int j=-1;j<=1;j++)Flower(411,c+u*.62f*j,u*.26f,v*.91f,.072f,type==3?7:4);

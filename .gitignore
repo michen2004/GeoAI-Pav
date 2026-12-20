@@ -1,17 +1,17 @@
-# Only the three project trees and repository instructions belong here.
+# Publish only the Unity and Blender projects and their documentation.
 /*
 !/.gitignore
 !/README.md
-!/Web/
+!/docs/
+/docs/*
+!/docs/images/
+/docs/images/web-*
 !/Blender/
 !/Unity/
 /Unity/*
 !/Unity/Assets/
 !/Unity/Packages/
 !/Unity/ProjectSettings/
-/Web/source/node_modules/
-/Web/source/compiled.js
-/Web/source/package-lock.json
 __pycache__/
 *.pyc
 *.blend[0-9]*

@@ -4,8 +4,14 @@ using UnityEngine;
 using L=System.Collections.Generic.List<object>;
 namespace QixiaDesk {
 public sealed partial class GardenDesk {
- // A field view always inspects the player's design. Demonstration sockets belong to trial.
- D fieldGuide;
+ // A reference is rebuilt from a clean template, never from the player's history or the study draft.
+ D fieldGuide,reference;
+ bool showReference;
+ D RecordDesign=>showReference?reference:design;
+ D Sample=>FieldView.Map("sample");
+ void CompareReference(bool enabled){
+  showReference=enabled;photoWhole=false;photoDrag=0;RefreshBook();
+ }
  bool photosOpen,photoWide,photoWhole,missingDetail;
  Texture2D photograph;
  string loadedPhoto;
@@ -22,14 +28,27 @@ public sealed partial class GardenDesk {
  static readonly int[] recordGroups={0,1,2,3,7,12,4,10};
  static readonly float[] recordAngles={8,14,3,-12,26,-89.97f,-3,4};
  void InitFieldGuide(){
-  try{fieldGuide=D.Read(File.ReadAllText(Local("FieldPhotos.json")));}
+  try{
+   var guide=D.Read(File.ReadAllText(Local("FieldPhotos.json")));
+   var volumes=guide.List("volumes");
+   if(volumes.Count!=chapters.Length)throw new InvalidDataException("卷目数量不符");
+   foreach(L views in volumes){
+    if(views.Count==0)throw new InvalidDataException("缺少观察位置");
+    foreach(D v in views){
+     var example=v.Map("sample");
+     if(example.S("name")==""||example.F("zoom")<=0||example.Map("model")==null)
+      throw new InvalidDataException("缺少参考式 "+v.S("id"));
+    }
+   }
+   fieldGuide=guide;
+  }
   catch(Exception e){Debug.LogWarning("实景目录未载入 "+e.Message);}
  }
  void ReleasePrint(){
   if(photograph)Destroy(photograph);
   photograph=null;loadedPhoto=null;photoDrag=0;
  }
- void BrowsePrint(int i){
+ void BrowsePrint(int i,bool refresh=true){
   photoIndex=(i+Views.Count)%Views.Count;
   var file=PhotoInfo.S("file");
   if(loadedPhoto!=file){
@@ -41,6 +60,12 @@ public sealed partial class GardenDesk {
    }catch(Exception e){ReleasePrint();Debug.LogWarning("实景照片未载入 "+e.Message);}
   }
   ReframePrint(false);
+  reference=initial.Snapshot();
+  reference["plaque"]=reference["light"]=reference["wind"]=reference["seat"]=false;
+  reference["p210"]="#ad392c";reference["p211"]="#614134";
+  reference["p226"]="#36615a";reference["p409"]="#376360";reference["paint"]=2;
+  reference.Merge(Sample.Map("model"));
+  if(refresh&&showReference){photoWhole=false;RefreshBook();}
  }
  void ReframePrint(bool whole){
   photoDrag=0;
@@ -51,29 +76,36 @@ public sealed partial class GardenDesk {
  }
  void NewRecord(){
   photoWide=photoWhole=missingDetail=false;photoIndex=photoDrag=0;
-  if(photosOpen)BrowsePrint(volume==5&&design.I("style")>=12?3:volume==5&&(design.I("style")==8||design.I("style")==9)?2:0);
+  if(!photosOpen)return;
+  int style=design.I("style");
+  string preferred=volume==5&&design.B("ceiling")?(style>=12?"Flowers":style==8?"Stage":"Dragon"):"";
+  int first=Views.FindIndex(v=>((D)v).S("id")==preferred);
+  BrowsePrint(Mathf.Max(0,first),false);
  }
  void SetPhotoMode(bool open){
   if(photosOpen==open||open&&fieldGuide==null)return;
   photosOpen=open;photoWide=false;photoDrag=0;
   movePage=turnWipe=false;lit=0;
-  if(open){BrowsePrint(photoIndex);photoWhole=false;}
+  if(open){BrowsePrint(photoIndex,false);photoWhole=false;}
   else CentreBook();
   RefreshBook();
  }
  void RecordMask(){
   bool present=model.Has(recordGroups[volume]);
   if(volume==4)present|=model.Has(8)||model.Has(9);
-  bool openRoof=volume==5&&!design.B("ceiling")&&model.Has(9);
+  bool openRoof=volume==5&&!RecordDesign.B("ceiling")&&model.Has(9);
   if(volume==5)present|=model.Has(15)||openRoof;
   missingDetail=volume!=0&&!present;
   photoWhole=photoWhole||volume==0||missingDetail;
-  model.StudyMask(volume,photoWhole,0,true,0,openRoof);
+  model.StudyMask(volume,photoWhole,0,volume!=6||showReference,0,openRoof);
   cam.GetComponent<FinishPass>().wire=false;
  }
  void ResetRecord(){
+  if(showReference&&(!photoWhole||volume==0)){
+   bookPitch=Sample.F("pitch");bookYaw=Sample.F("yaw");bookZoom=Sample.F("zoom");photoDrag=0;return;
+  }
   bookPitch=photoWhole?10:recordAngles[volume];
-  bookYaw=design.F("yaw")+(photoWhole?21:volume==3?180f/design.I("sides")+13:volume==2||volume==4||volume==1?18:0);
+  bookYaw=RecordDesign.F("yaw")+(photoWhole?21:volume==3?180f/RecordDesign.I("sides")+13:volume==2||volume==4||volume==1?18:0);
   bookZoom=1;photoDrag=0;
  }
  void RecordCamera(){
@@ -85,15 +117,16 @@ public sealed partial class GardenDesk {
    }
   }
   var target=b.center;
-  float radius=design.F("radius"),half=Mathf.PI/design.I("sides");
+  float radius=RecordDesign.F("radius"),half=Mathf.PI/RecordDesign.I("sides");
   float span=Mathf.Max(.25f,b.size.x,b.size.z,b.size.y*.87f);
   if(!photoWhole){
    if(volume==3){
     var br=model.Part(3);
-    target=Dir(design.F("yaw")+half*Mathf.Rad2Deg)*radius+Vector3.up*br.center.y;
+    target=Dir(RecordDesign.F("yaw")+half*Mathf.Rad2Deg)*radius+Vector3.up*br.center.y;
     span=Mathf.Max(br.size.y*1.73f,Mathf.Min(radius*2*Mathf.Sin(half),br.size.y*3.1f),1.4f);
    }else if(volume==6){
-    target=Dir(design.F("yaw"))*(radius*Mathf.Cos(half))+Vector3.up*model.Part(4).center.y;
+    var beam=model.Part(4);
+    target=Dir(RecordDesign.F("yaw"))*(radius*Mathf.Cos(half))+Vector3.up*(beam.center.y-beam.size.y*.18f);
     span=Mathf.Max(radius*2*Mathf.Sin(half),model.Part(4).size.y,1.5f);
    }else if(volume==5){
     span=Mathf.Max(b.size.x,b.size.z,1);
@@ -169,6 +202,7 @@ public sealed partial class GardenDesk {
 
  string RecordCaption(){
   if(missingDetail)return "当前作品未设此构件，显示全亭";
+  if(showReference)return Sample.S("name");
   if(photoWhole)return design.I("sides")+" 角    /    柱高 "+design.F("height").ToString("0.##");
   switch(volume){
    case 1:return design.I("tiers")+" 层台基    /    "+(design.B("rail")?Option("railType"):"无台基石栏");
@@ -209,7 +243,8 @@ public sealed partial class GardenDesk {
   T(252,171,402,36,"实 景     /     "+info.S("title"),18,false,true,gold);
   if(photoWide)T(697,171,389,36,"拖动移看     ·     滚轮放大     ·     Esc 并排看",16,true,false,milk);
   else{
-   T(696,171,392,36,"我的亭子     /     "+Short(Title,13),18,false,true,gold);
+   if(Btn(683,172,196,35,"实景参考式",showReference,true,17)&&!showReference){CompareReference(true);return;}
+   if(Btn(884,172,210,35,"我的亭子",!showReference,true,17)&&showReference){CompareReference(false);return;}
    Frame(RightPrint,A(gold,.62f));
   }
   DrawPrint();
@@ -217,7 +252,9 @@ public sealed partial class GardenDesk {
   T(361,720,180,44,"实景   "+(photoIndex+1)+"   /   "+Views.Count,18,true,true,milk);
   if(Btn(546,720,112,44,"下一张  →")){BrowsePrint(photoIndex+1);return;}
   T(681,720,414,44,photoWide?info.S("author")+"    /    "+info.S("license"):RecordCaption(),17,true,false,gold);
-  string help=photoWide?"用滚轮放大局部，拖动照片移动视野。":photoWhole?"拖动照片移看，拖动亭子转动。单击亭上构件，可翻到对应一卷。":"左边拖动照片，右边旋转模型。滚轮分别缩放两侧，切换照片保留模型视角。";
+  string help=photoWide?"用滚轮放大局部，拖动照片移动视野。":showReference?
+   "参考式随照片切换，仅示意主要特征。选「我的亭子」对照自己的作品。":
+   photoWhole?"拖动照片移看，拖动亭子转动。单击亭上构件，可翻到对应一卷。":"左侧拖动照片，右侧旋转作品。换照片保留作品视角。";
   T(238,781,865,46,bookFailed?Short(trialError,43):help,17,true,false,pine);
   T(1171,141,360,36,"实 景    /    "+info.S("title"),17,false,false,red);
   T(1170,180,361,51,v.S("title"),27,false,true,pine);
