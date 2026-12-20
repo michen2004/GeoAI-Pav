@@ -1,0 +1,403 @@
+{
+  "photos": {
+    "Spring": {
+      "file": "Photo-Spring.jpg",
+      "title": "北京故宫 · 万春亭",
+      "author": "Jakub Hałun",
+      "date": "2009-05-28",
+      "source": "twin",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "originalTitle": "20090528 Beijing Forbidden City 7874.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:20090528_Beijing_Forbidden_City_7874.jpg",
+      "preview": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/20090528_Beijing_Forbidden_City_7874.jpg/960px-20090528_Beijing_Forbidden_City_7874.jpg",
+      "sha256": "d4f5f5fbf42912682aedc4f569cbf6d7c8e55b5d95a3b7a19083b74d5e0a4bc9"
+    },
+    "UnderEaves": {
+      "file": "Photo-UnderEaves.jpg",
+      "title": "北京故宫 · 万春亭",
+      "author": "Adamantios",
+      "date": "2013-01-27",
+      "source": "twin",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "originalTitle": "China-beijing-forbidden-city-P1000238.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:China-beijing-forbidden-city-P1000238.jpg",
+      "preview": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/China-beijing-forbidden-city-P1000238.jpg/960px-China-beijing-forbidden-city-P1000238.jpg",
+      "sha256": "f3373c0e388beb0bfc5f2cf992102238381ef5ea9124f0f08680c2eeb530995e"
+    },
+    "Hill": {
+      "file": "Photo-Hill.jpg",
+      "title": "北京故宫 · 御景亭",
+      "author": "そらみみ",
+      "date": "2016-08-26",
+      "source": "yujing",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "originalTitle": "Pavilion of the Imperial View 20160826.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Pavilion_of_the_Imperial_View_20160826.jpg",
+      "preview": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Pavilion_of_the_Imperial_View_20160826.jpg/960px-Pavilion_of_the_Imperial_View_20160826.jpg",
+      "sha256": "27a405e007da925c7aaa7eee8d8a46699cb3b0763c03103eabbbb60fd5e46c5f"
+    },
+    "Well": {
+      "file": "Photo-Well.jpg",
+      "title": "北京故宫 · 东井亭与万春亭",
+      "author": "そらみみ",
+      "date": "2016-08-26",
+      "source": "well",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "originalTitle": "Pavilion of Myriad Springtimes 20160826.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Pavilion_of_Myriad_Springtimes_20160826.jpg",
+      "preview": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Pavilion_of_Myriad_Springtimes_20160826.jpg/960px-Pavilion_of_Myriad_Springtimes_20160826.jpg",
+      "sha256": "f66b087298dcc82038eb6ada77192028cf10b61e7211cb38a5991070959cf3dd"
+    },
+    "Dragon": {
+      "file": "Photo-Dragon.jpg",
+      "title": "北京故宫 · 万春亭",
+      "author": "G41rn8",
+      "date": "2006",
+      "source": "twin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "originalTitle": "Beijing 2006 2-66.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Beijing_2006_2-66.jpg",
+      "preview": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Beijing_2006_2-66.jpg/960px-Beijing_2006_2-66.jpg",
+      "sha256": "510b8d9b44be775c2d19a3d1c3c270c91c8b497fc91bfb9af8a19fbfd194e1c2"
+    },
+    "Autumn": {
+      "file": "Photo-Autumn.jpg",
+      "title": "北京故宫 · 千秋亭",
+      "author": "Another Believer",
+      "date": "2016-11-22",
+      "source": "twin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "originalTitle": "Beijing (November 2016) - 420.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Beijing_(November_2016)_-_420.jpg",
+      "preview": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Beijing_%28November_2016%29_-_420.jpg/960px-Beijing_%28November_2016%29_-_420.jpg",
+      "sha256": "1ef12e65a4c2d73e42e63d8f309d6d52616d7b582996f9bf96627b358ec171da"
+    },
+    "Stage": {
+      "file": "Photo-Stage.jpg",
+      "title": "宁波 · 秦氏支祠戏台",
+      "author": "钉钉",
+      "date": "2021-10-30",
+      "source": "ring",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "originalTitle": "Qin's Ancestral Temple Theare Stage Ceiling.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Qin%27s_Ancestral_Temple_Theare_Stage_Ceiling.jpg",
+      "preview": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Qin%27s_Ancestral_Temple_Theare_Stage_Ceiling.jpg/960px-Qin%27s_Ancestral_Temple_Theare_Stage_Ceiling.jpg",
+      "sha256": "1afa079472e60f4f91c336ec0e2280bf081536dae553002418b4c47b86758797"
+    },
+    "Flowers": {
+      "file": "Photo-Flowers.jpg",
+      "title": "北京故宫 · 浮碧亭",
+      "author": "Francesco Bini",
+      "date": "2024-11-08",
+      "source": "fubi",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "originalTitle": "Città proibita, giardini imperiali, padiglione fluttuante Fubiting, 02.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Citt%C3%A0_proibita,_giardini_imperiali,_padiglione_fluttuante_Fubiting,_02.jpg",
+      "preview": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Citt%C3%A0_proibita%2C_giardini_imperiali%2C_padiglione_fluttuante_Fubiting%2C_02.jpg/960px-Citt%C3%A0_proibita%2C_giardini_imperiali%2C_padiglione_fluttuante_Fubiting%2C_02.jpg",
+      "sha256": "273a93cfb9fae5ec6b096ff47457a07ae94389e21fc9a435e9385c59ca0f4e00"
+    },
+    "Pond": {
+      "file": "Photo-Pond.jpg",
+      "title": "北京故宫 · 浮碧亭",
+      "author": "そらみみ",
+      "date": "2016-08-26",
+      "source": "fubi",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "originalTitle": "Pavilion of Floating Greenery 20160826.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Pavilion_of_Floating_Greenery_20160826.jpg",
+      "preview": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Pavilion_of_Floating_Greenery_20160826.jpg/960px-Pavilion_of_Floating_Greenery_20160826.jpg",
+      "sha256": "bbe99958c65284b5ab5bcd790a2640d1bceda5c8d27523bbce5695251d0408f7"
+    }
+  },
+  "volumes": [
+    [
+      {
+        "id": "Spring",
+        "title": "上圆下方的两重檐",
+        "x": 0.5,
+        "y": 0.413,
+        "z": 1.17,
+        "story": "明嘉靖十五年，御花园建起一对亭子。万春亭的方亭四面伸出抱厦，下檐转折，上檐却围成一个圆。",
+        "cue": "先看两道檐线，再转动右侧的亭子。你的檐角和柱子是怎样对应的？",
+        "source": "twin"
+      },
+      {
+        "id": "Hill",
+        "title": "假山上的方亭",
+        "x": 0.53,
+        "y": 0.37,
+        "z": 1.25,
+        "story": "御景亭坐落在御花园的假山顶上。四根柱围出方形亭身，重阳节时，帝后曾到这里登高远眺。",
+        "cue": "把视角转到屋角，沿着一条脊向下找柱子。再俯看自己的亭子，数一数有几边。",
+        "source": "yujing"
+      },
+      {
+        "id": "Pond",
+        "title": "桥上也能建亭",
+        "x": 0.47,
+        "y": 0.45,
+        "z": 1.28,
+        "story": "浮碧亭建在一座石桥上，明万历年间建方亭，清雍正年间又在前面添了抱厦。",
+        "cue": "从前后两段屋檐看出抱厦的位置，再看看自己的亭子在哪一侧留出了入口。",
+        "source": "fubi"
+      }
+    ],
+    [
+      {
+        "id": "Spring",
+        "title": "石栏怎样转过墙角",
+        "x": 0.52,
+        "y": 0.635,
+        "z": 2.18,
+        "story": "万春亭四面抱厦前都有石阶，白玉石栏板沿着台面转折。照片里，竖起的望柱把一段段栏板分开。",
+        "cue": "找到台阶与望柱相接的地方。转动你的台基，看看栏板在哪里断开，踏步从哪里伸出。",
+        "source": "twin"
+      },
+      {
+        "id": "Well",
+        "title": "穿过井亭看石阶",
+        "x": 0.72,
+        "y": 0.805,
+        "z": 2.5,
+        "story": "看画面后方，石阶通向万春亭的抱厦。前景是东井亭的朱柱，两座亭子的台面高度不同。",
+        "cue": "先点「全图」认出前后两亭，再看后面的台阶宽度与入口宽度。试着在自己的台基上找相同的位置。",
+        "source": "twin"
+      }
+    ],
+    [
+      {
+        "id": "Well",
+        "title": "四柱怎样托住八方",
+        "x": 0.383,
+        "y": 0.605,
+        "z": 1.97,
+        "story": "看前景的东井亭。下部由四根柱子围出方形，转角桁在柱头斜向搭接，上部便能转成八边。",
+        "cue": "沿着前排两根柱子向上看，比较柱子和檐角的数量。你的柱网与屋角怎样对位？",
+        "source": "well"
+      },
+      {
+        "id": "Pond",
+        "title": "方柱之间的空隙",
+        "x": 0.49,
+        "y": 0.465,
+        "z": 1.77,
+        "story": "浮碧亭用方柱，前方抱厦有三面敞开。朱色柱子之间能透过光，也能看见后方另一排柱子。",
+        "cue": "把模型转到相邻两根柱子重合的位置，再慢慢错开，观察通道和坐栏怎样划分空间。",
+        "source": "fubi"
+      }
+    ],
+    [
+      {
+        "id": "UnderEaves",
+        "title": "一攒斗拱托在何处",
+        "x": 0.46,
+        "y": 0.36,
+        "z": 1.68,
+        "story": "万春亭下檐用单昂三踩斗栱，上层圆檐用单昂五踩斗栱。同一座亭子的两层檐，构件向外挑出的层次也有区别。",
+        "cue": "从彩绘横枋往上找一组斗拱。转动右边的柱头，顺着层层挑出的木件看到最外端。",
+        "source": "twin"
+      },
+      {
+        "id": "Pond",
+        "title": "顺着柱头看檐下",
+        "x": 0.55,
+        "y": 0.415,
+        "z": 2.63,
+        "story": "故宫的记录把浮碧亭的斗栱称为「一斗二升交蔴叶」。先找到朱柱顶端，再看向屋檐伸出的短木件。",
+        "cue": "比较柱头之上和两柱之间的留白。进入图式研习，试着改变补间数量。",
+        "source": "fubi"
+      }
+    ],
+    [
+      {
+        "id": "Pond",
+        "title": "用一圈黄瓦收边",
+        "x": 0.483,
+        "y": 0.326,
+        "z": 1.76,
+        "story": "浮碧亭的屋面以绿琉璃瓦为主，边缘另用黄瓦勾出轮廓。这种在屋面边际换用异色瓦的做法称为剪边。",
+        "cue": "从一侧檐角沿着黄边走到另一侧。把右边的屋顶转到侧面，看檐线在什么地方抬高。",
+        "source": "fubi"
+      },
+      {
+        "id": "Spring",
+        "title": "圆檐下藏着折角",
+        "x": 0.49,
+        "y": 0.269,
+        "z": 1.92,
+        "story": "万春亭上层屋顶由一圈黄琉璃竹节瓦收向中心。下层檐则随着向外凸出的抱厦几次转折。",
+        "cue": "从檐口往上找一列瓦，再把模型转到俯视，观察各列瓦在哪里收拢。",
+        "source": "twin"
+      },
+      {
+        "id": "Well",
+        "title": "给井口留出天光",
+        "x": 0.372,
+        "y": 0.514,
+        "z": 2.07,
+        "story": "前景东井亭的屋脊没有汇成尖顶。盝顶中央开孔，既可引光入井，也方便长竿探入。",
+        "cue": "沿着檐角看脊的走向，想一想，若把你的宝顶移开，下面会露出哪些构件？",
+        "source": "well"
+      }
+    ],
+    [
+      {
+        "id": "Dragon",
+        "title": "仰望盘龙井心",
+        "x": 0.51,
+        "y": 0.429,
+        "z": 1.28,
+        "story": "万春亭的藻井中央有贴金盘龙，口衔宝珠。抬头看时，周围的彩画一层层把目光引向中心。",
+        "cue": "从最外圈向内数层次。在自己的藻井里，哪一圈开始改变方向？井心占了多大一块？",
+        "source": "twin"
+      },
+      {
+        "id": "Autumn",
+        "title": "另一座亭里的盘龙",
+        "x": 0.485,
+        "y": 0.33,
+        "z": 1.37,
+        "story": "千秋亭和万春亭建于同一年。两座亭子的形制相同，藻井上的彩画却有细微差别。",
+        "cue": "翻回上一张万春亭，找一处不同的边饰。再看自己设计的井心和边框怎样呼应。",
+        "source": "twin"
+      },
+      {
+        "id": "Stage",
+        "title": "戏台上空的同心圆",
+        "x": 0.5,
+        "y": 0.44,
+        "z": 1.35,
+        "story": "宁波秦氏支祠戏台把一圈圈木作组织成穹顶，贴金与敷彩使交错的层次更加清楚。这是朱金漆木雕在戏台上的应用。",
+        "cue": "沿着一圈亮边慢慢看，再转动自己的藻井，比较圆环与多边形井枋如何包围中心。",
+        "source": "ring"
+      },
+      {
+        "id": "Flowers",
+        "title": "平天花里的百花",
+        "x": 0.5,
+        "y": 0.5,
+        "z": 1.15,
+        "story": "浮碧亭在八方藻井周围布置百花天花。先找出交叉的木条，再看看一格花卉怎样被边框围住。",
+        "cue": "在图式研习里选「天花」，对比方格与斜格。再揭去衬板，观察木条如何在周边收口。",
+        "source": "fubi"
+      }
+    ],
+    [
+      {
+        "id": "UnderEaves",
+        "title": "把纹样安在横枋上",
+        "x": 0.496,
+        "y": 0.554,
+        "z": 1.38,
+        "story": "万春亭的梁枋施龙锦彩画。画面中门楣上方长条形的画面，两端和中段各有一层边框。",
+        "cue": "找到横枋的中点，比较两端的纹样。试着在自己的额枋上看同一笔曲线怎样左右展开。",
+        "source": "twin"
+      },
+      {
+        "id": "Flowers",
+        "title": "从方格天花借一朵花",
+        "x": 0.5,
+        "y": 0.5,
+        "z": 1.15,
+        "story": "这张近照拍的是浮碧亭的天花。亭内藻井四周画有百花，檐下则施苏式彩画。花卉从方格移到横枋上，构图也要跟着变。",
+        "cue": "左边看方格，右边看长枋。若把一朵花放在枋心，横向余下的位置可以怎样安排？",
+        "source": "fubi"
+      }
+    ],
+    [
+      {
+        "id": "Hill",
+        "title": "屋脊尽头的一点金",
+        "x": 0.545,
+        "y": 0.152,
+        "z": 3.2,
+        "story": "御景亭四角的脊向顶端汇聚，鎏金宝顶立在绿琉璃瓦之上。宝顶还可以保护攒尖顶中央的雷公柱免受雨水侵蚀。",
+        "cue": "先看宝顶的剪影，观察它从最宽处如何收细。再看你的宝顶，最宽处靠上还是靠下？",
+        "source": "yujing"
+      },
+      {
+        "id": "Spring",
+        "title": "宝瓶上撑起华盖",
+        "x": 0.473,
+        "y": 0.124,
+        "z": 4.35,
+        "story": "万春亭宝顶下部是彩色琉璃宝瓶，上部是一重鎏金华盖。两种不同的材质在瓶颈处相接。",
+        "cue": "沿着金色华盖的外缘往下看，再转动自己的宝顶。你画的母线在哪些地方会改变曲率？",
+        "source": "twin"
+      },
+      {
+        "id": "Pond",
+        "title": "琉璃宝顶的轮廓",
+        "x": 0.412,
+        "y": 0.246,
+        "z": 3.64,
+        "story": "浮碧亭的攒尖顶用琉璃宝顶收头。照片里可见圆润的顶端与下部的承托，轮廓简洁。",
+        "cue": "切到全亭，先看宝顶和屋顶的比例。回到局部，比较球体和底座的宽窄。",
+        "source": "fubi"
+      }
+    ]
+  ],
+  "more": [
+    [
+      [
+        "万春亭与千秋亭原图",
+        "twin"
+      ]
+    ],
+    [
+      [
+        "碧螺亭石雕梅花坐凳",
+        "mei"
+      ]
+    ],
+    [
+      [
+        "东井亭外景",
+        "well"
+      ]
+    ],
+    [
+      [
+        "故宫斗栱词条",
+        "bracket"
+      ]
+    ],
+    [
+      [
+        "故宫攒尖顶词条",
+        "pavilion"
+      ]
+    ],
+    [
+      [
+        "天后宫藻井",
+        "stagePhoto"
+      ],
+      [
+        "莫高窟第407窟",
+        "lotus"
+      ]
+    ],
+    [
+      [
+        "碧螺亭天花板",
+        "mei"
+      ]
+    ],
+    [
+      [
+        "碧螺亭宝顶",
+        "mei"
+      ]
+    ]
+  ]
+}

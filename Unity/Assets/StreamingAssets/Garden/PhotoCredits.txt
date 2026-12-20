@@ -1,0 +1,93 @@
+# 案上有园 · 实景与史料出处
+
+## 实景照片
+
+照片来自 Wikimedia Commons。作者、照片原题、原始文件页和许可分别列在下方。随包使用原站提供的 960 像素宽 JPEG 预览，文件未作修改。局部取景、拖动与放大仅影响运行时显示。各张照片的许可分别适用，作品中的代码、模型与照片独立。照片作者及资料机构未为本作品背书。
+
+| 编号与画面 | 摄影与拍摄日期 | 原始文件页 | 许可 |
+| --- | --- | --- | --- |
+| 01　北京故宫 · 万春亭 | Jakub Hałun · 2009-05-28 | [20090528 Beijing Forbidden City 7874.jpg](https://commons.wikimedia.org/wiki/File:20090528_Beijing_Forbidden_City_7874.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| 02　北京故宫 · 万春亭 | Adamantios · 2013-01-27 | [China-beijing-forbidden-city-P1000238.jpg](https://commons.wikimedia.org/wiki/File:China-beijing-forbidden-city-P1000238.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| 03　北京故宫 · 御景亭 | そらみみ · 2016-08-26 | [Pavilion of the Imperial View 20160826.jpg](https://commons.wikimedia.org/wiki/File:Pavilion_of_the_Imperial_View_20160826.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 04　北京故宫 · 东井亭与万春亭 | そらみみ · 2016-08-26 | [Pavilion of Myriad Springtimes 20160826.jpg](https://commons.wikimedia.org/wiki/File:Pavilion_of_Myriad_Springtimes_20160826.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 05　北京故宫 · 万春亭 | G41rn8 · 2006 | [Beijing 2006 2-66.jpg](https://commons.wikimedia.org/wiki/File:Beijing_2006_2-66.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 06　北京故宫 · 千秋亭 | Another Believer · 2016-11-22 | [Beijing (November 2016) - 420.jpg](https://commons.wikimedia.org/wiki/File:Beijing_%28November_2016%29_-_420.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 07　宁波 · 秦氏支祠戏台 | 钉钉 · 2021-10-30 | [Qin's Ancestral Temple Theare Stage Ceiling.jpg](https://commons.wikimedia.org/wiki/File:Qin%27s_Ancestral_Temple_Theare_Stage_Ceiling.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 08　北京故宫 · 浮碧亭 | Francesco Bini · 2024-11-08 | [Città proibita, giardini imperiali, padiglione fluttuante Fubiting, 02.jpg](https://commons.wikimedia.org/wiki/File:Citt%C3%A0_proibita,_giardini_imperiali,_padiglione_fluttuante_Fubiting,_02.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 09　北京故宫 · 浮碧亭 | そらみみ · 2016-08-26 | [Pavilion of Floating Greenery 20160826.jpg](https://commons.wikimedia.org/wiki/File:Pavilion_of_Floating_Greenery_20160826.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+## 八卷取景
+
+同一照片可按构件选取不同位置。下列各项对应实景对照页，史料由本项目根据各机构公开资料整理。观察提示和右侧模型为创作练习。
+
+### 亭与形制
+
+- 图 01　上圆下方的两重檐　[故宫博物院《万春亭和千秋亭》](https://www.dpm.org.cn/explore/building/236521.html)
+- 图 03　假山上的方亭　[故宫博物院《御景亭》](https://www.dpm.org.cn/explore/building/236490.html)
+- 图 09　桥上也能建亭　[故宫博物院《浮碧亭》](https://www.dpm.org.cn/explore/building/236498.html)
+
+### 台基石作
+
+- 图 01　石栏怎样转过墙角　[故宫博物院《万春亭和千秋亭》](https://www.dpm.org.cn/explore/building/236521.html)
+- 图 04　穿过井亭看石阶　[故宫博物院《万春亭和千秋亭》](https://www.dpm.org.cn/explore/building/236521.html)
+
+### 柱梁木作
+
+- 图 04　四柱怎样托住八方　[故宫博物院《御花园东井亭》](https://www.dpm.org.cn/explore/building/236530.html)
+- 图 09　方柱之间的空隙　[故宫博物院《浮碧亭》](https://www.dpm.org.cn/explore/building/236498.html)
+
+### 斗拱铺作
+
+- 图 02　一攒斗拱托在何处　[故宫博物院《万春亭和千秋亭》](https://www.dpm.org.cn/explore/building/236521.html)
+- 图 09　顺着柱头看檐下　[故宫博物院《浮碧亭》](https://www.dpm.org.cn/explore/building/236498.html)
+
+### 屋顶瓦作
+
+- 图 09　用一圈黄瓦收边　[故宫博物院《浮碧亭》](https://www.dpm.org.cn/explore/building/236498.html)
+- 图 01　圆檐下藏着折角　[故宫博物院《万春亭和千秋亭》](https://www.dpm.org.cn/explore/building/236521.html)
+- 图 04　给井口留出天光　[故宫博物院《御花园东井亭》](https://www.dpm.org.cn/explore/building/236530.html)
+
+### 封顶构造
+
+- 图 05　仰望盘龙井心　[故宫博物院《万春亭和千秋亭》](https://www.dpm.org.cn/explore/building/236521.html)
+- 图 06　另一座亭里的盘龙　[故宫博物院《万春亭和千秋亭》](https://www.dpm.org.cn/explore/building/236521.html)
+- 图 07　戏台上空的同心圆　[中国非物质文化遗产网《朱金漆木雕》](https://www.ihchina.cn/Article/Index/detail?id=10230)
+
+- 图 08　平天花里的百花　[故宫博物院《浮碧亭》](https://www.dpm.org.cn/explore/building/236498.html)
+
+### 额枋彩绘
+
+- 图 02　把纹样安在横枋上　[故宫博物院《万春亭和千秋亭》](https://www.dpm.org.cn/explore/building/236521.html)
+- 图 08　从方格天花借一朵花　[故宫博物院《浮碧亭》](https://www.dpm.org.cn/explore/building/236498.html)
+
+### 宝顶装饰
+
+- 图 03　屋脊尽头的一点金　[故宫博物院《御景亭》](https://www.dpm.org.cn/explore/building/236490.html)
+- 图 01　宝瓶上撑起华盖　[故宫博物院《万春亭和千秋亭》](https://www.dpm.org.cn/explore/building/236521.html)
+- 图 09　琉璃宝顶的轮廓　[故宫博物院《浮碧亭》](https://www.dpm.org.cn/explore/building/236498.html)
+
+## 延伸图版
+
+下列图版在原网站打开，未收入离线照片。
+
+- [上海天后宫戏台复建后的藻井](https://www.thepaper.cn/newsDetail_forward_26690529)，《档案春秋》鱼丽《上海这座几度迁址的“宫殿”，背后有怎样的故事？》，澎湃号刊发，2024 年 3 月 16 日。
+- [隋代莫高窟第 407 窟三兔莲花纹藻井](https://www.dha.ac.cn/info/1425/3569.htm)，敦煌研究院。
+- [碧螺亭宝顶、天花板与石雕梅花坐凳](https://www.dpm.org.cn/explore/building/236435.html)，故宫博物院。
+
+## 图式研习与延伸史料
+
+- [故宫博物院《彻上明造》](https://www.dpm.org.cn/lemmas/241892.html)
+- [故宫博物院《硬天花》](https://www.dpm.org.cn/lemmas/243730.html)
+
+- [故宫博物院《攒尖顶》](https://www.dpm.org.cn/lemmas/241403.html)
+- [故宫博物院《御花园东井亭》](https://www.dpm.org.cn/explore/building/236530.html)
+- [故宫博物院《斗栱》](https://www.dpm.org.cn/lemmas/241374.html)
+- [故宫博物院《万春亭和千秋亭》](https://www.dpm.org.cn/explore/building/236521.html)
+- [中国非物质文化遗产网《朱金漆木雕》](https://www.ihchina.cn/Article/Index/detail?id=10230)
+- [上海市政府新闻办·天后宫修复](https://www.shio.gov.cn/TrueCMS/shxwbgs/ywts/content/5ba517cd-b6b2-4459-a33d-b1ee82b40b51.htm)
+- [敦煌研究院《莫高窟第407窟》](https://www.dha.ac.cn/info/1425/3569.htm)
+- [故宫博物院《碧螺亭》](https://www.dpm.org.cn/explore/building/236435.html)
+- [故宫博物院《御景亭》](https://www.dpm.org.cn/explore/building/236490.html)
+- [故宫博物院《浮碧亭》](https://www.dpm.org.cn/explore/building/236498.html)
+
+原始预览地址、图像文件校验值、作者、许可和每个观察位置的对应关系见 StreamingAssets/Garden/FieldPhotos.json。
