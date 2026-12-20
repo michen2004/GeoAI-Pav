@@ -120,7 +120,7 @@ internal sealed partial class Forge {
     V c=basePt+X*face*(.05f+F("p447"))+Y*F("p448")+Z*((i+.5f-n*.5f)*a);
     float t=Rad(F("p449"));V u=(Z*Cos(t)+Y*Sin(t))*a*.5f,v=(Y*Cos(t)-Z*Sin(t))*b*.5f;
     float r=F("paintLine")*.5f*F("p391");
-    if(B("_band")){
+    if(type==7){
      var edge=new[]{c-u*.47f,c-u*.37f+v*.84f,c+u*.37f+v*.84f,c+u*.47f,c+u*.37f-v*.84f,c-u*.37f-v*.84f};
      Tube(411,edge,r,6,true);
      for(int j=-1;j<=1;j+=2){

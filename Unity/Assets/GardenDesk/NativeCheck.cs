@@ -170,6 +170,33 @@ public sealed partial class GardenDesk {
   TestSpiral();var revisions=RevisionTests();
   while(revisions.MoveNext())yield return revisions.Current;
   CloseBook(0);Assert(!finding&&Archive()==before&&model.Has(7),"return");
+  int applications=0;
+  for(int n=0;n<8;n++){
+   int count=((List<object>)fieldGuide.List("volumes")[n]).Count;
+   for(int i=0;i<count;i++){
+    OpenBook(n);BrowsePrint(i);
+    string title=Title;
+    Assert(UseReference(FieldView,n)&&crafting&&!finding&&problem=="","apply "+n+"."+i+" "+problem);
+    Assert(design.Count==index.Count&&Title==title&&design.Keys.All(index.ContainsKey),"no preview keys");
+    Assert(n==0||design.I("sides")==8&&design.F("height")==22,"preserve columns "+n);
+    var stored=Restore(Archive());
+    Assert(stored.I("roofForm")==design.I("roofForm")&&!fallback,"restore "+n+"."+i);
+    if(n==4){
+     Assert(design.I("roofForm")==new[]{3,1,2}[i]&&model.Has(10)==(i!=2),"roof transfer");
+     Assert(model.Has(12)==(i!=2)&&model.Has(15)==(i!=2),"ceiling clearance");
+    }
+    if(n==5&&i==2)Assert(design.I("style")==8&&design.F("twist")==18,"spiral transfer");
+    if(n==7)Assert(design.I("tipType")==7+i&&model.Has(10),"crown transfer");
+    History(false);ApplyDesign(true);Assert(Archive()==before,"undo reference "+n+"."+i);
+    applications++;yield return null;
+   }
+  }
+  ReferenceChoices(4);Assert(options[1].Contains("重檐")&&options[2].Contains("盝顶"),"roof picker names");
+  PickChoice(2);Assert(design.I("roofForm")==2&&!model.Has(10),"workshop reference picker");
+  Set("roofForm",1);ApplyDesign(true);Assert(model.Has(10)&&model.Has(15),"restore covered roof");
+  History(false);ApplyDesign(true);History(false);ApplyDesign(true);
+  Assert(Archive()==before,"undo roof choices");
+  Debug.Log("REFERENCE_APPLY_OK "+applications+" views, JSON, undo, inline picker, vent clearance");
   OpenBook(0);SetPhotoMode(false);SetPageValue("sides",6);Adopt(false);
   Assert(crafting&&design.I("sides")==6&&past.Count==prior+1,"apply");
   History(false);ApplyDesign();Assert(Archive()==before,"undo applied sample");
@@ -194,17 +221,46 @@ public sealed partial class GardenDesk {
   Debug.Log("BASE "+model.Count+" parts, "+model.triangles+" tris, bounds "+model.all+" materials "+resources.Map("materials").Count);
   Verify(Archive()==D.Json(new D{{"schema","qixia.live.v2"},{"template","Qixia-Zaojing"},{"design",Reference}}),"one default");
   Reset();design=Restore(Archive());Build("roundtrip");
-  Verify(design.Count==372&&index.Count==design.Count&&fields.All(x=>x.S("kind")!="object"),"field count");
+  Verify(design.Count==386&&index.Count==design.Count&&fields.All(x=>x.S("kind")!="object"),"field count");
   for(int n=3;n<=16;n++){
    design["sides"]=n;design["gate1"]=1;design["gate2"]=2;design["gate3"]=3;design["gate4"]=n>=5?4:0;Build("sides "+n);
    Verify(model.Has(7)&&model.Has(3)&&model.Has(2)&&model.Has(13)&&model.Has(12),"missing "+n);
    yield return null;
   }
   Debug.Log("SHAPES 3..16");
+  for(int mode=1;mode<=3;mode++){
+   Reset();design["roofForm"]=mode;
+   foreach(int n in new[]{3,4,6,8,16}){
+    design["sides"]=n;Build("roof form "+mode+" sides "+n);
+    Verify(model.Has(7)&&model.Has(8)&&model.Has(9)&&model.Has(10)==(mode!=2)&&model.Has(15)==(mode!=2),"roof layers");
+    yield return null;
+   }
+  }
+  Reset();
+  design["sides"]=4;design["roofForm"]=2;Build("octagon over square");
+  Verify(model.Part(7).extents.x>design.F("radius")+design.F("overhang")*.72f*design.F("jump"),"eaves clearance");
+  float oldTop=model.Part(7).center.y;
+  design["height"]=design.F("height")+4;Build("vent follows column");
+  Verify(Mathf.Abs(model.Part(7).center.y-oldTop-4)<.001f,"vent height");
+  design["ventRatio"]=.45f;Build("wider vent");Verify(model.Rebuilt>0,"vent change");
+  design["roofForm"]=1;Build("double");float oldCrown=model.Part(10).center.y;
+  design["rise"]=design.F("rise")+3;Build("upper roof lift");
+  Verify(Mathf.Abs(model.Part(10).center.y-oldCrown-3)<.001f,"crown lift");
+  Reset();design["roofForm"]=3;Build("porch");
+  design["porchReach"]=11f;Build("porch reach");
+  Verify(model.Part(1).max.x>model.Part(2).max.x,"porch support");
+  design["gate1"]=3;Build("porch rotation");Verify(-model.Part(2).min.x>model.Part(2).max.x,"porch gate");
+  var legacyRoof=initial.Snapshot();
+  foreach(var item in fields.Where(f=>f.S("ref").StartsWith("Garden_")))legacyRoof.Remove(item.S("id"));
+  design=Restore(D.Json(legacyRoof));Build("pre-roof archive");Verify(design.I("roofForm")==0&&!fallback&&legacyRoof.Count==372,"old roof default");
+  Debug.Log("ROOF_LINKS_OK eaves, height, crown, porch, entry rotation, 372-field legacy");
+  Reset();design["style"]=12;design["flowerPanel"]=true;Build("painted ceiling");
+  Verify(!model.Has(15)&&model.Has(12),"panels");
   int menu=0;
   foreach(var f in fields.Where(f=>f.S("kind")=="menu")){
    Reset();string k=f.S("id");
    if(k=="layer")design["solo"]=true;
+   if(k=="ventSides")design["roofForm"]=2;
    if(k=="capType"||k=="p275")design["style"]=0;
    if(k=="p329")design["railType"]=1;
    for(int j=0;j<f.List("options").Count;j++){

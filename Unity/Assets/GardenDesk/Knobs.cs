@@ -55,8 +55,20 @@ public sealed partial class GardenDesk {
   if(!paint&&!full&&(section=="heart"||section=="well"||section=="paint"||section=="stone"||section=="wood"||section=="roof")){
    if(Btn(1,next+2,358,42,"进入画样   /   编辑贝塞尔曲线",true))Nav("画样");next+=54;
   }
+  if(!full&&!paint&&fieldGuide!=null){
+   int n=section=="roof"?4:section=="heart"?5:Mathf.Max(0,Array.IndexOf(areas,section));
+   if(section=="roof"){
+    if(Btn(1,next+1,175,41,"取法实景 · 屋顶",false,true,16))ReferenceChoices(4);
+    if(Btn(182,next+1,177,41,"取法实景 · 宝顶",false,true,16))ReferenceChoices(7);
+   }else if(Btn(1,next+1,358,41,n==0?"取法实景 · 套用整亭形制":"取法实景 · "+transferNames[n],false,true,16))ReferenceChoices(n);
+   next+=49;
+   if(design.I("roofForm")==2&&(n==4||n==5)){
+    T(3,next,358,42,"盝顶留空，暂隐宝顶和天花。切换形制后恢复。",15,false,false,red,true);next+=46;
+   }
+  }
   string last="";
   foreach(D f in result.ToArray()){
+   if(!full&&!paint&&!ShowField(f.S("id")))continue;
    if(!full&&!paint&&section=="heart"){
     int h=design.I("heart");string key=f.S("id");
     if(design.B("p407")&&key!="p407"&&key!="p432")continue;
@@ -114,7 +126,8 @@ public sealed partial class GardenDesk {
   Select(f.S("socket"),choices,i=>{
    int value=Code(f,i);
    if(k=="heart")Commit(()=>{
-    design["heart"]=value;design["p407"]=false;design["roof"]=design["ceiling"]=true;
+    design["heart"]=value;design["p407"]=design["flowerPanel"]=false;design["roof"]=design["ceiling"]=true;
+    if(design.I("roofForm")==2)design["roofForm"]=0;
     if(design.I("style")<7)design["style"]=9;
    },true);
    else Set(k,value);

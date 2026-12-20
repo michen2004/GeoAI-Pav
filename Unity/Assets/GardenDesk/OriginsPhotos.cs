@@ -60,11 +60,7 @@ public sealed partial class GardenDesk {
    }catch(Exception e){ReleasePrint();Debug.LogWarning("实景照片未载入 "+e.Message);}
   }
   ReframePrint(false);
-  reference=initial.Snapshot();
-  reference["plaque"]=reference["light"]=reference["wind"]=reference["seat"]=false;
-  reference["p210"]="#ad392c";reference["p211"]="#614134";
-  reference["p226"]="#36615a";reference["p409"]="#376360";reference["paint"]=2;
-  reference.Merge(Sample.Map("model"));
+  reference=PhotoModel(FieldView);
   if(refresh&&showReference){photoWhole=false;RefreshBook();}
  }
  void ReframePrint(bool whole){
@@ -93,7 +89,7 @@ public sealed partial class GardenDesk {
  void RecordMask(){
   bool present=model.Has(recordGroups[volume]);
   if(volume==4)present|=model.Has(8)||model.Has(9);
-  bool openRoof=volume==5&&!RecordDesign.B("ceiling")&&model.Has(9);
+  bool openRoof=volume==5&&(!RecordDesign.B("ceiling")||RecordDesign.I("roofForm")==2)&&model.Has(9);
   if(volume==5)present|=model.Has(15)||openRoof;
   missingDetail=volume!=0&&!present;
   photoWhole=photoWhole||volume==0||missingDetail;
@@ -208,8 +204,8 @@ public sealed partial class GardenDesk {
    case 1:return design.I("tiers")+" 层台基    /    "+(design.B("rail")?Option("railType"):"无台基石栏");
    case 2:return design.I("sides")+" 角柱网    /    柱高 "+design.F("height").ToString("0.##");
    case 3:return Option("bracketType");
-   case 4:return design.I("sides")+" 角    /    起翘 "+design.F("kick").ToString("0.##");
-   case 5:return design.B("ceiling")?Option("style"):"露明   /   椽列与角梁";
+   case 4:return Option("roofForm")+"    /    起翘 "+design.F("kick").ToString("0.##");
+   case 5:return design.I("roofForm")==2?"盝顶   /   天井留空":design.B("ceiling")?Option("style"):"露明   /   椽列与角梁";
    case 6:return design.B("paintOn")?Option("paint"):"素枋";
    default:return Option("tipType");
   }
@@ -253,9 +249,15 @@ public sealed partial class GardenDesk {
   if(Btn(546,720,112,44,"下一张  →")){BrowsePrint(photoIndex+1);return;}
   T(681,720,414,44,photoWide?info.S("author")+"    /    "+info.S("license"):RecordCaption(),17,true,false,gold);
   string help=photoWide?"用滚轮放大局部，拖动照片移动视野。":showReference?
-   "参考式随照片切换，仅示意主要特征。选「我的亭子」对照自己的作品。":
+   volume==0?"套用整亭会重设形制和设色，保留题字与画样，可撤销。":
+   (volume==5||volume==7)&&design.I("roofForm")==2?"应用此式会将盝顶切为攒尖，留出安装位置，可撤销。":
+   "仅替换"+transferNames[volume]+"，保留其他设计。应用后可继续调节或撤销。":
    photoWhole?"拖动照片移看，拖动亭子转动。单击亭上构件，可翻到对应一卷。":"左侧拖动照片，右侧旋转作品。换照片保留作品视角。";
-  T(238,781,865,46,bookFailed?Short(trialError,43):help,17,true,false,pine);
+  bool canUse=showReference&&!photoWide;
+  T(238,781,canUse?610:865,46,bookFailed?Short(trialError,34):help,16,true,false,pine);
+  if(canUse&&!bookFailed&&Btn(851,781,249,47,"应用"+transferNames[volume]+"到我的亭子",true,true,17)){
+   UseReference(FieldView,volume);return;
+  }
   T(1171,141,360,36,"实 景    /    "+info.S("title"),17,false,false,red);
   T(1170,180,361,51,v.S("title"),27,false,true,pine);
   Panel(new Rect(1171,240,48,3),red);

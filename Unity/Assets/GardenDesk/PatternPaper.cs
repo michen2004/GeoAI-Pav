@@ -17,6 +17,11 @@ public sealed partial class GardenDesk {
  void EnableSheet(string key){
   var d=book.Map("sheets").List(key);
   design.Merge((D)d[2]);design["solo"]=false;
+  if(key=="p168"||key=="p424"||key=="p284"||key=="p266"){
+   if(design.I("roofForm")==2)design["roofForm"]=0;
+   if(key=="p424")design["flowerPanel"]=false;
+  }
+  if(key=="p145"||key=="p195")design["roofForm"]=0;
   if(key=="p424"&&design.I("style")<7)design["style"]=9;
   if(key=="p284"&&design.I("style")>=7)design["p407"]=true;
   if(key=="p195")design["p199"]=true;

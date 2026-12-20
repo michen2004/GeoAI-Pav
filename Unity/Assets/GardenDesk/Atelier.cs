@@ -95,7 +95,17 @@ public sealed partial class GardenDesk {
   var before=design.Snapshot();act();Changed(before,fit);
  }
  void Set(string k,object v){
-  Commit(()=>design[k]=v," sides radius height rise solo layer tiers course extension ".Contains(" "+k+" "));
+  Commit(()=>{
+   design[k]=v;
+   if(k=="roofForm"){
+    design["roof"]=true;
+    if(design.B("solo"))design["layer"]=0;
+   }
+   if(k=="tipType"){design["tip"]=design["roof"]=true;}
+   if(k=="style"){design["ceiling"]=design["roof"]=true;}
+   if(k=="paint")design["paintOn"]=true;
+  }," sides radius height rise solo layer tiers course extension roofForm upperRadius drumRatio crossReach ventRatio ventSides porchReach porchWidth porchHeight ".Contains(" "+k+" "));
+  if(k=="roofForm"){picked=alone=phase=0;lift=0;manualCamera=false;view=1;scroll=Vector2.zero;}
  }
  void History(bool redo){
   var src=redo?future:past;var dest=redo?past:future;if(src.Count==0)return;

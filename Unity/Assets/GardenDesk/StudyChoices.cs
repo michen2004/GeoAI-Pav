@@ -56,7 +56,7 @@ public sealed partial class GardenDesk {
   if(key=="style"){
    if(value<7)frameStudy=value;else if(value<12)cofferStudy=value;else gridStudy=value;
   }
-  if(key=="heart")trial["p407"]=false;
+  if(key=="heart"){trial["p407"]=false;trial["flowerPanel"]=false;}
   if(key=="bracketType"){trial["p113"]=true;if(value==5&&trial.I("infill")==0)trial["infill"]=1;}
   trial[key]=value;RefreshBook();
  }

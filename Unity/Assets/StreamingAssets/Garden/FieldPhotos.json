@@ -154,7 +154,9 @@
             "p219": "#e8b058",
             "p231": "#bb7935",
             "p216": "#d3a854",
-            "_field": "spring"
+            "roofForm": 1,
+            "tipType": 8,
+            "latticeDoors": true
           }
         }
       },
@@ -179,7 +181,7 @@
             "stair": false,
             "tiers": 1,
             "bracketType": 5,
-            "tipType": 3,
+            "tipType": 7,
             "kick": 2.2,
             "rise": 7.4,
             "p217": "#297667",
@@ -187,7 +189,6 @@
             "p219": "#c39143",
             "p231": "#e1b34f",
             "p216": "#d5a241",
-            "_field": "hill",
             "extension": 4.2
           }
         }
@@ -218,15 +219,15 @@
             "bracketType": 1,
             "stack": 1.85,
             "rise": 7.4,
-            "tipType": 3,
+            "tipType": 9,
             "kick": 1.2,
             "p217": "#409884",
             "p218": "#398274",
             "p219": "#d58c2f",
             "p231": "#cb7728",
             "p216": "#b35f22",
-            "_field": "pond",
-            "extension": 11.6
+            "extension": 11.6,
+            "roofForm": 3
           }
         }
       }
@@ -266,7 +267,9 @@
             "p219": "#e8b058",
             "p231": "#bb7935",
             "p216": "#d3a854",
-            "_field": "spring"
+            "roofForm": 1,
+            "tipType": 8,
+            "latticeDoors": true
           }
         }
       },
@@ -304,8 +307,10 @@
             "p219": "#e8b058",
             "p231": "#bb7935",
             "p216": "#d3a854",
-            "_field": "spring",
-            "stepType": 2
+            "stepType": 2,
+            "roofForm": 1,
+            "tipType": 8,
+            "latticeDoors": true
           }
         }
       }
@@ -338,7 +343,9 @@
             "p217": "#bc7933",
             "p218": "#9b5622",
             "p219": "#e5a647",
-            "_field": "well"
+            "roofForm": 2,
+            "ventSides": 8,
+            "cornerTies": true
           }
         }
       },
@@ -368,17 +375,17 @@
             "bracketType": 1,
             "stack": 1.85,
             "rise": 7.4,
-            "tipType": 3,
+            "tipType": 9,
             "kick": 1.2,
             "p217": "#409884",
             "p218": "#398274",
             "p219": "#d58c2f",
             "p231": "#cb7728",
             "p216": "#b35f22",
-            "_field": "pond",
             "post": 1.12,
             "height": 18,
-            "extension": 11.6
+            "extension": 11.6,
+            "roofForm": 3
           }
         }
       }
@@ -418,9 +425,11 @@
             "p219": "#e8b058",
             "p231": "#bb7935",
             "p216": "#d3a854",
-            "_field": "spring",
             "p226": "#5a7361",
-            "p211": "#404c40"
+            "p211": "#404c40",
+            "roofForm": 1,
+            "tipType": 8,
+            "latticeDoors": true
           }
         }
       },
@@ -450,16 +459,16 @@
             "bracketType": 1,
             "stack": 1.85,
             "rise": 7.4,
-            "tipType": 3,
+            "tipType": 9,
             "kick": 1.2,
             "p217": "#409884",
             "p218": "#398274",
             "p219": "#d58c2f",
             "p231": "#cb7728",
             "p216": "#b35f22",
-            "_field": "pond",
             "p226": "#496658",
-            "p211": "#592b22"
+            "p211": "#592b22",
+            "roofForm": 3
           }
         }
       }
@@ -491,15 +500,15 @@
             "bracketType": 1,
             "stack": 1.85,
             "rise": 7.4,
-            "tipType": 3,
+            "tipType": 9,
             "kick": 1.2,
             "p217": "#409884",
             "p218": "#398274",
             "p219": "#d58c2f",
             "p231": "#cb7728",
             "p216": "#b35f22",
-            "_field": "pond",
-            "extension": 11.6
+            "extension": 11.6,
+            "roofForm": 3
           }
         }
       },
@@ -537,7 +546,9 @@
             "p219": "#e8b058",
             "p231": "#bb7935",
             "p216": "#d3a854",
-            "_field": "spring"
+            "roofForm": 1,
+            "tipType": 8,
+            "latticeDoors": true
           }
         }
       },
@@ -568,7 +579,8 @@
             "p217": "#bc7933",
             "p218": "#9b5622",
             "p219": "#e5a647",
-            "_field": "well"
+            "roofForm": 2,
+            "ventSides": 8
           }
         }
       }
@@ -608,7 +620,6 @@
             "p219": "#e8b058",
             "p231": "#bb7935",
             "p216": "#d3a854",
-            "_field": "spring",
             "style": 9,
             "coreRatio": 0.48,
             "rings": 4,
@@ -622,8 +633,11 @@
             "p411": "#d3aa5b",
             "eyeBeads": 48,
             "depth": 2.7,
-            "_motif": "round",
-            "p214": "#978454"
+            "p214": "#978454",
+            "roofForm": 1,
+            "tipType": 8,
+            "latticeDoors": true,
+            "roundFlowers": true
           }
         }
       },
@@ -661,7 +675,6 @@
             "p219": "#e8b058",
             "p231": "#bb7935",
             "p216": "#d3a854",
-            "_field": "spring",
             "style": 9,
             "coreRatio": 0.405,
             "rings": 5,
@@ -675,8 +688,11 @@
             "p411": "#d3aa5b",
             "eyeBeads": 48,
             "depth": 3.6,
-            "_motif": "round",
-            "p214": "#ab8250"
+            "p214": "#ab8250",
+            "roofForm": 1,
+            "tipType": 8,
+            "latticeDoors": true,
+            "roundFlowers": true
           }
         }
       },
@@ -734,24 +750,24 @@
             "bracketType": 1,
             "stack": 1.85,
             "rise": 7.4,
-            "tipType": 3,
+            "tipType": 9,
             "kick": 1.2,
             "p217": "#409884",
             "p218": "#398274",
             "p219": "#d58c2f",
             "p231": "#cb7728",
             "p216": "#b35f22",
-            "_field": "pond",
             "style": 12,
-            "ribs": 6,
+            "ribs": 4,
             "coreRatio": 0.1,
             "p412": "#73b3a7",
             "p413": "#9e4134",
             "p400": 0.34,
-            "_motif": "flowers",
             "p214": "#978454",
             "p370": "#f2dfaf",
-            "p411": "#edc77e"
+            "p411": "#edc77e",
+            "roofForm": 3,
+            "flowerPanel": true
           }
         }
       }
@@ -791,13 +807,11 @@
             "p219": "#e8b058",
             "p231": "#bb7935",
             "p216": "#d3a854",
-            "_field": "",
             "p51": 2.3,
-            "paint": 2,
+            "paint": 7,
             "p409": "#7f7b53",
             "p411": "#e3c17f",
-            "paintLine": 0.09,
-            "_band": true
+            "paintLine": 0.09
           }
         }
       },
@@ -834,7 +848,6 @@
             "p219": "#d58c2f",
             "p231": "#cb7728",
             "p216": "#b35f22",
-            "_field": "",
             "paint": 6,
             "p51": 2.7,
             "p409": "#41857d",
@@ -868,15 +881,14 @@
             "stair": false,
             "tiers": 1,
             "bracketType": 5,
-            "tipType": 3,
+            "tipType": 7,
             "kick": 2.2,
             "rise": 7.4,
             "p217": "#297667",
             "p218": "#20544b",
             "p219": "#c39143",
             "p231": "#e1b34f",
-            "p216": "#d5a241",
-            "_field": "hill"
+            "p216": "#d5a241"
           }
         }
       },
@@ -914,7 +926,9 @@
             "p219": "#e8b058",
             "p231": "#bb7935",
             "p216": "#d3a854",
-            "_field": "spring"
+            "roofForm": 1,
+            "tipType": 8,
+            "latticeDoors": true
           }
         }
       },
@@ -944,14 +958,14 @@
             "bracketType": 1,
             "stack": 1.85,
             "rise": 7.4,
-            "tipType": 3,
+            "tipType": 9,
             "kick": 1.2,
             "p217": "#409884",
             "p218": "#398274",
             "p219": "#d58c2f",
             "p231": "#cb7728",
             "p216": "#b35f22",
-            "_field": "pond"
+            "roofForm": 3
           }
         }
       }

@@ -4,7 +4,7 @@ using V=UnityEngine.Vector3;
 using static UnityEngine.Mathf;
 namespace QixiaDesk {
 internal sealed partial class Forge {
- float Edge=>A+F("extension");
+ float Edge=>Form==3&&B("roof")?Max(A+F("extension"),PorchPost+1.58f):A+F("extension");
  float TreadWidth=>B("p10")?Min(F("stepWidth"),Max(.5f,Min(2*Edge*Tan(Half)-1.5f*F("p305"),Clear))):F("stepWidth");
  float RailOffset=>F("p305")*(B("p306")?.68f:.5f)+F("p307");
  float Verge=>B("p306")&&B("stairRail")?Max(F("p43"),RailOffset+F("p305")*.68f):F("p43");

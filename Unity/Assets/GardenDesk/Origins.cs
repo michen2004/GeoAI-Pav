@@ -76,9 +76,9 @@ public sealed partial class GardenDesk {
    case 2:trial["seat"]=trial["beams"]=true;break;
    case 3:trial["bracket"]=true;break;
    case 4:trial["roof"]=trial["p153"]=trial["tile"]=true;break;
-   case 5:trial["roof"]=true;StartCeiling();break;
+   case 5:trial["roof"]=true;if(trial.I("roofForm")==2)trial["roofForm"]=0;StartCeiling();break;
    case 6:trial["paintOn"]=true;break;
-   case 7:trial["roof"]=trial["tip"]=true;
+   case 7:trial["roof"]=trial["tip"]=true;if(trial.I("roofForm")==2)trial["roofForm"]=0;
     break;
   }
   NewRecord();CentreBook();RefreshBook();Ring(.89f+.048f*volume);
@@ -143,6 +143,8 @@ public sealed partial class GardenDesk {
   var lookDir=Dir(bookYaw)*Mathf.Cos(bookPitch*Mathf.Deg2Rad)+Vector3.up*Mathf.Sin(bookPitch*Mathf.Deg2Rad);
   cam.transform.SetPositionAndRotation(target+lookDir*dist*bookZoom,Quaternion.LookRotation(-lookDir,Vector3.up));
   float k=Mathf.Min(Screen.width/W,Screen.height/H);
+  // Fit the projected model to the scaled page, including margins on tall windows.
+  fov=2*Mathf.Rad2Deg*Mathf.Atan(Mathf.Tan(fov*.5f*Mathf.Deg2Rad)*Screen.height/(H*k));
   cam.fieldOfView=fov;
   var p=Matrix4x4.Perspective(fov,cam.aspect,.035f,3600);
   p.m02=.161f*W*k/Screen.width;p.m12=-.017f*H*k/Screen.height;cam.projectionMatrix=p;
