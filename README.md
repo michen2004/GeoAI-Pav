@@ -53,14 +53,16 @@
 
 **营造**　Unity 用 [C# 在本机生成网格](Unity/Assets/GardenDesk/PavilionMesh.cs)，运行时无需启动 Blender。进入完整营造后，可以调节 372 项参数，换斗拱铺作、调檐角起翘，或重画栏芯和井心。
 
-**寻源**　八卷图志收录 9 张实景照片，设置了 21 个观察位置。比如翻到「封顶构造」，先沿左图的木构件从外向内看，再对照右图。左边一圈圈旋向中心，右边则由六角外框逐层过渡到圆形井心。
+**寻源**　八卷图志收录 9 张实景照片，设置了 21 个观察位置。翻到「封顶构造」，沿着左图戏台藻井的木构件看它们怎样旋向井心。再看右图，试着从六角外框旁选一根金色椽条，一直追到中心。
 
 <table>
-<tr><th width="43%">宁波 · 秦氏支祠戏台</th><th width="57%">Unity · 亭内仰视</th></tr>
-<tr><td><img src="Unity/Assets/StreamingAssets/Garden/Photo-Stage.jpg" alt="宁波秦氏支祠戏台内旋向中心的藻井"></td><td><img src="docs/images/unity-ceiling.jpg" alt="Unity 亭内仰视，六角外框内层层收拢，中央为八瓣井心"></td></tr>
+<tr><th width="43%">宁波 · 秦氏支祠戏台</th><th width="57%">Unity · 旋转叠枋藻井</th></tr>
+<tr><td><img src="Unity/Assets/StreamingAssets/Garden/Photo-Stage.jpg" alt="宁波秦氏支祠戏台内旋向中心的藻井"></td><td><img src="docs/images/unity-ceiling.jpg" alt="仰视 Unity 旋转叠枋藻井，金色椽条从外圈旋向青绿井心"></td></tr>
 </table>
 
-左图由钉钉于 2021 年 10 月 30 日拍摄，见 [Wikimedia Commons 原图页](https://commons.wikimedia.org/wiki/File:Qin%27s_Ancestral_Temple_Theare_Stage_Ceiling.jpg)，采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 许可。右图为项目设计。实景与史料用于观察构造，模型属于创作练习。
+左图由钉钉于 2021 年 10 月 30 日拍摄，见 [Wikimedia Commons 原图页](https://commons.wikimedia.org/wiki/File:Qin%27s_Ancestral_Temple_Theare_Stage_Ceiling.jpg)，采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 许可。右图是参考旋转形态的设计练习。
+
+**试一试**　在 Unity 营造中选择「旋转叠枋藻井」，将「藻井环数」设为 7，「每层转角」设为 18°。把转角调到 0°，观察椽条怎样变直，再调到 −18°，看看旋向如何反转。
 
 在「图式研习」里，拖动分界线可以对照线稿和三维构件。旋转模型、拆开层次或切换式样，线稿会跟着变化。试完再点「应用到我的亭子」，把喜欢的式样带回营造。
 
